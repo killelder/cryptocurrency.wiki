@@ -25,7 +25,7 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 這邊有著自己ipfs的設定, 適用JSON格式寫的  
 有剛剛的ID, publicKey  
 比較有可能會更動的是Datastore  
-但整個ipfs config決定拉到另外一篇去講  [ipfs config](https://github.com/killelder/IPFS/wiki/ipfs-config)  
+但整個ipfs config決定拉到另外一篇去講  [ipfs config](https://github.com/killelder/cryptocurrency/wiki/IPFS-config)  
   
 #開始使用ipfs  
 ## 新增檔案  
