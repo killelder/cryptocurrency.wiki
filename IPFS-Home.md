@@ -1,0 +1,63 @@
+[根據這篇作者的 IPFS](https://github.com/miaoski/ipfs-tutorial)  
+[IPFS命令解說](http://cw.hubwiz.com/card/c/ipfs/1/17/1/)  
+[IPFS 教學](https://docs.ipfs.io/introduction/usage/)  
+[IPFS 教學2](https://flyingzumwalt.gitbooks.io/decentralized-web-primer/content/files-on-ipfs/)  
+根據自己邊學邊做來做延伸  
+  
+## 下載安裝  
+IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)  
+就是那種點點下一步就可以完成的那種  
+我決定使用linux(所以windows的就不用問我嘍)  
+  
+## Initialize  
+初始化也相當簡單, (看來IPFS真的野心勃勃想讓他大眾化)  
+先自己開設一個目錄, 在目錄底下打上  
+> ipfs init  
+  
+用下面的cmd來確認是不是成功了
+> ipfs id  
+  
+如果成功的話應該會看到自己的ID, PublicKey, Addresses, AgentVersion, ProtocolVersion  
+然後預設一下ipfs的編輯器, 這裡以vim為例  
+> export EDITOR=/usr/bin/vim  
+  
+### ipfs config  
+這邊有著自己ipfs的設定, 適用JSON格式寫的  
+有剛剛的ID, publicKey  
+比較有可能會更動的是Datastore  
+但整個ipfs config決定拉到另外一篇去講  [ipfs config](https://github.com/killelder/IPFS/wiki/ipfs-config)  
+  
+#開始使用ipfs  
+## 新增檔案  
+先隨便創造一個檔案  
+> echo "first file in ipfs" > test  
+  
+然後加入ipfs裡面  
+> ipfs add test  
+> added QmZsvMqfF5Wg8STfyTKgjdNEHR5tdJg9HRzyg4QZ5bJtRe test  
+> 21 B / 21 B [=========================================================] 100.00%  
+  
+嘗試cat看看  
+> ipfs cat QmZsvMqfF5Wg8STfyTKgjdNEHR5tdJg9HRzyg4QZ5bJtRe  
+> first file in ipfs  
+  
+## 連上ipfs網路  
+> ipfs daemon &  
+> Initializing daemon...
+> API server listening on /ip4/127.0.0.1/tcp/5001  
+> Gateway server listening on /ip4/127.0.0.1/tcp/8080  
+  
+(加上&是為了可以在background執行)  
+應該會顯示API, Gateway server, 此時ipfs應該已經連上線  
+可以使用  
+> ipfs swarm peers  
+  
+來確認連上線的節點  
+節點會呈現 <transport address>/ipfs/<hash-of-public-key> 的形式  
+這時候照理來說我們就能存取該節點上面的資料了(但目前我用公司的電腦還無法找到任何的peers)  
+所以可能還需要等網管幫我開通才能繼續下面的測試  
+  
+如果要關掉ipfs連線就下  
+> ipfs shutdown  
+  
+就可以了  
