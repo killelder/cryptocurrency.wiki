@@ -63,7 +63,7 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 就可以了  
   
 # IPFS 源代碼下載  
-[IPFS Distributions](https://github.com/ipfs/go-ipfs)  
+[go-ipfs](https://github.com/ipfs/go-ipfs)  
 看起來IPFS應該跟大部分區塊鏈一樣, 要使用go語言來實現  
 所以這邊可能要花點工夫在go語言上面  
   
