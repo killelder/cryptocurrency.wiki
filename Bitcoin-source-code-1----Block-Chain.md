@@ -57,7 +57,8 @@ txn_count : 有幾組交易
 txns : 每筆交易的紀錄  
 block height小於6930000的塊(塊的序號), 可以獲得挖礦獎勵  
 一開始是50BTC, 每210000塊會減少一半  
-  
+
+下一篇 [Bitcoin source code 2 Transactions](https://github.com/killelder/cryptocurrency/wiki/Bitcoin-source-code-2-Transactions)  
 
 參考:  
 [bitcoin developer-reference](https://bitcoin.org/en/developer-reference#block-headers)  
