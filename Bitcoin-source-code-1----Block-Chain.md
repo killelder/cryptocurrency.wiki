@@ -20,13 +20,13 @@ Block headers = version (4 Bytes) +
                 previous block header hash (32 Bytes) +  
                 merkle root hash (32 Bytes) +   
                 time (4 Bytes) +  
-                nonce (4 Bytes)  
+                Target nBits(4 Bytes)  
   
 version : 是block validation rules要遵循哪一個版本  
 previous block header hash : 前一個block的SHA256
 merkle root hash : 包含所有交易的hash(包含當下這個區塊的), 可以確保整個交易沒有被更動  
 time : 這個區塊的時間必須大於前11個區塊的中位數時間, 但不大於兩小時  
-nonce : 隨機數, 讓比特幣可以調整難度用的  
+Target nBits: 讓比特幣可以調整難度用的  
   
 ### Block Version  
 目前比特幣改過四次version, 這邊就不一一介紹  
@@ -43,7 +43,21 @@ merkle root包含所有的交易TXID, TXID的擺放必須遵守下面的規則
 如果有三筆交易以上, 那麼按照順序, 然後兩兩hash, 再把hash起來的值兩兩hash, 變成一個merkle tree  
 最後的值就是merkle root hash  
   
-### nonce  
+### Target nBits  
+意思就是當比特幣調整nonce算出來的hash前面要有幾個0,  
+但Bitcoin儲存target使用的是浮點數,  
+這段我還不太懂怎麼換算  
+  
+### Serialized Blocks  
+根據現在的共識規則, block必須要< 1MB,  
+包含了  
+block header (80 Bytes) + txn_count + txns  
+block header : 就是上面介紹的  
+txn_count : 有幾組交易  
+txns : 每筆交易的紀錄  
+block height小於6930000的塊(塊的序號), 可以獲得挖礦獎勵  
+一開始是50BTC, 每210000塊會減少一半  
+  
 
 參考:  
 [bitcoin developer-reference](https://bitcoin.org/en/developer-reference#block-headers)  
