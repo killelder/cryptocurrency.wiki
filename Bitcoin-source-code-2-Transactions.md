@@ -1,4 +1,6 @@
 前一篇 [Bitcoin source code 1 Block Chain](https://github.com/killelder/cryptocurrency/wiki/Bitcoin-source-code-1----Block-Chain)  
+大部分人對於比特幣的了解, 大多都在Block Chain上面  
+這邊開始應該是一般人比較沒有接觸到的細節  
   
 ## OpCodes  
 opcode用在標準交易的pubkey scripts  
