@@ -35,6 +35,9 @@ P2SH是hash一堆交易紀錄
 3. 複製一份加入version的hash, 然後做兩次SHA256  
 4. 拿出3的前4 Bytes, 當成是checksum  
 5. 把checksum加在version hash的後面 ==> version, hash, checksum, 然後編碼成base58 string  
+  
+  
+code_string = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"  
 Base58是用於Bitcoin中使用的一種獨特的編碼方式，  
 主要用於產生Bitcoin的錢包地址。  
 相比Base64，Base58不使用數字"0"，字母大寫"O"，字母大寫"I"，和字母小寫"l"，以及"+"和"/"符號。  
