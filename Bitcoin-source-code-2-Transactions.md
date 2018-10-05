@@ -46,6 +46,13 @@ Base58是用於Bitcoin中使用的一種獨特的編碼方式，
 * 不使用"+"和"/"的原因是非字母或數字的字符串作為帳號較難被接受。  
 * 沒有標點符號，通常不會被從中間分行。  
 * 大部分的軟體支持雙擊選擇整個字符串。)  
+  
+## Raw Transaction Format  
+比特幣的交易是用序列化的byte在節點中交易, 稱作raw format  
+把TXID和merkle root包裝近一個block, 使得交易成為共識規則的一部分  
+  
+Bicoin Core 0.9.3所有交易都使用version 1 format  
+version (4 Bytes) + tx_incount + tx_in + tx_outcount + tx_out + lock_time (4 Bytes)  
 
 
 
