@@ -1,0 +1,1 @@
+[甚麼是硬分叉, 甚麼是軟分叉](https://kknews.cc/zh-tw/tech/vbmmjy.html)  
