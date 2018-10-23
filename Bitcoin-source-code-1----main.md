@@ -14,3 +14,8 @@ main -> SetupEnvironment(設置環境) -> noui_connect(連接bitcoind信號處�
 將會涉及到的文件包括  
 **src/bitcond.cpp、src/util.h、src/util.cpp、src/noui.h、src/noui.cpp、  
 ui_interface.h、ui_interface.cpp**  
+  
+SetupEnvironment在src/util.cpp中  
+util.cpp主要實現了服務器/客戶端環境的設置, 包括參數處理, 配置文件解析, Log紀錄以及線程封裝等等的初始化  
+  
+SetupEnvironment分成3個部分組成  
