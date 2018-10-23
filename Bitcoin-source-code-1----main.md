@@ -60,3 +60,7 @@ util.cpp主要實現了服務器/客戶端環境的設置, 包括參數處理, �
 noui_connect在noui.cpp中, 表示的是no ui的信息連接  
 處理的信息包括三類: 消息彈出框提示信息, 對用戶問題詢問的交互提示信息, 程序初始化過程的信息  
 noui_connect()3行代碼中, uiInterface調用了三個變量  
+```
+ThreadSafeMessageBox、ThreadSafeQuestion以及InitMessage
+```
+  
