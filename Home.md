@@ -4,7 +4,21 @@ Welcome to the cryptocurrency wiki!
 裡面應該會包含Bitcoin, Ethereum, IPFS  
   
 [巴比特圖書](http://book.8btc.com/e_book)  
-這裡面有好大量的電子書籍  
+這裡面有大量的電子書籍關於虛擬貨幣的  
+  
+現在一個target是研究Bitcoin源代碼  
+但是太過於龐大  
+在bitcoin developer-reference左側的分類下  
+可以看出幾個組成比特幣的基本要素  
+
+1. Block Chain  
+2. Transactions  
+3. Wallets  
+4. P2P Network  
+5. Bitcoin Core APIs  
+後續應該會從這幾個分類去解析  
+  
+[精通比特幣第二版閱讀筆記](https://github.com/killelder/cryptocurrency/wiki/%E7%B2%BE%E9%80%9A%E6%AF%94%E7%89%B9%E5%B9%A3%E7%AC%AC%E4%BA%8C%E7%89%88%E9%96%B1%E8%AE%80)  
   
 [IPFS Home](https://github.com/killelder/cryptocurrency/wiki/IPFS-Home)  
 [bitcoin源代碼分析1](https://github.com/killelder/cryptocurrency/wiki/Bitcoin-source-code-1----%E7%94%9F%E6%88%90%E5%9C%B0%E5%9D%80,-%E5%89%B5%E5%BB%BA%E4%BA%A4%E6%98%93)  
