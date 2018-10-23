@@ -19,6 +19,7 @@ SetupEnvironment在src/util.cpp中
 util.cpp主要實現了服務器/客戶端環境的設置, 包括參數處理, 配置文件解析, Log紀錄以及線程封裝等等的初始化  
   
 SetupEnvironment分成3個部分組成  
+1. 配置內存  
 ```Cpp
 #ifdef HAVE_MALLOPT_ARENA_MAX
     // glibc-specific: On 32-bit systems set the number of arenas to 1.
@@ -31,3 +32,27 @@ SetupEnvironment分成3個部分組成
     }
 #endif
 ```
+這邊的目的是為了防止32位操作系統中虛擬地址空間過度使用  
+  
+2. 本地化設置
+```Cpp
+#if !defined(WIN32) && !defined(MAC_OSX) && !defined(__FreeBSD__) && !defined(__OpenBSD__)
+    try {
+        std::locale(""); // Raises a runtime error if current locale is invalid
+    } catch (const std::runtime_error&) {
+        setenv("LC_ALL", "C", 1);
+    }
+#endif
+```
+配置區域, 國家, 編碼, 日期格式, 區域有關的設置  
+  
+3. 本地化文件路徑設置  
+```Cpp
+    // The path locale is lazy initialized and to avoid deinitialization errors
+    // in multithreading environments, it is set explicitly by the main thread.
+    // A dummy locale is used to extract the internal default locale, used by
+    // fs::path, which is then used to explicitly imbue the path.
+    std::locale loc = fs::path::imbue(std::locale::classic());
+    fs::path::imbue(loc);
+```
+  
