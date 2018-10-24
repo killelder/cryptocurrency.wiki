@@ -4,7 +4,7 @@ IPFS裡面包含了幾個項目: IPFS, Filecoin, libp2p, IPLD, Multiformats
 IPFS : 應用數據  
 Filecoin : 價值數據, 激勵礦工儲存  
 libp2p : 傳遞數據, 網路交換協議  
-IPLD : 定義數據, 命名, 對象, 文件  
+IPLD : 定義數據, 命名, 對象, 文件 [IPLD](https://github.com/killelder/cryptocurrency/wiki/IPLD(Inter-Planetary-Linked-Data)%E5%8D%94%E8%AD%B0)  
   
 # IPFS Objects(IPFS 對象)  
 IPFS本質上是一個用於檢索和共享IPFS對象的P2P系統, 一個IPFS對象是一個具有兩個字段的數據結構  
