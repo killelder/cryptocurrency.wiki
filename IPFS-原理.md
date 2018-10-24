@@ -101,12 +101,14 @@ IPFS上面只能用Hash值去連接到檔案
 因為網站不能一更新別人就找不到, 所以利用自己的節點ID不變這個特性當成入口  
 每個人都有唯一的節點id, 通過重新指向這個節點id的Hash值  
 example:  
+```
 QmAAAAA 是你的id, 原本的網站是 QmBBBBB  
 QmAAAAA -> QmBBBBB  
 然後你更新了網站, 網站變成 QmCCCCC  
 這時只要重新把QmAAAAA 定址到 QmCCCCC就可以  
 別人每次連線還是都連到你的QmAAAAA  
 但就可以指向不同的位置, 去連結到更新後的網站  
+```
   
 --------------------------------------------------------------------------
 [IPFS內部原理入門](https://blog.csdn.net/yichigo/article/details/79655922)  
