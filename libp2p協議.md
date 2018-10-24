@@ -21,3 +21,4 @@ libp2p的主要功能有 : 發現節點, 連結節點, 發現數據, 傳輸數�
   
 -------------------------------------------------------
 [libp2p協議介紹](https://www.jinse.com/bitcoin/217760.html)  
+[libp2p Spec中文](https://segmentfault.com/a/1190000015410582)  
