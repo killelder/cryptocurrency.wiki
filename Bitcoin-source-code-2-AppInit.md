@@ -1,10 +1,10 @@
 初始化過程解析  
 main -> SetupEnvironment(設置環境) -> noui_connect(連接bitcoind信號處理對象)  
--> **AppInit(初始化)** -> ParseParameters(參數解析) -> 參數處理  
+-> **AppInit(初始化) -> ParseParameters(參數解析) -> 參數處理  
 -> InitLogging(初始化Log) -> InitParameterInteraction(初始化參數)  
 -> AppInitBasicSetup(初始化基本上下文環境) -> AppInitSanityChecks(應用程序完整性檢查)  
 -> AppInitMain(應用程序運行主函數) -> WaitForShutdown(循環等待關閉信息)  
--> Shutdown(關閉)  
+-> Shutdown(關閉)**  
   
 ## 應用程序初始化AppInit  
 這裡才是代表整個比特幣運行的真正開始  
@@ -57,6 +57,29 @@ CreateGenesisBlock 創世區塊
 ParseParameters, HelpRequested我這邊跳過  
 對於比特幣網路的了解沒有太大的影響  
   
+## InitParameterInteraction
+這是對輸入參數的處理  
+```Cpp
+-bind，綁定監聽地址，方式1
+-whitebind，綁定監聽地址，方式2
+-connect，是否連接可信任節點
+-proxy，代理模式，不需要監聽（listen）
+-listen，是否監聽默認地址
+-externalip，外部IP設置
+-blocksonly，區塊模式(只有在調試模式下才會使用)
+-whitelistforcerelay，白名單模式
+```
+  
+-server參數表示是否接收RPC命令, 這裡bitcoind默許接收bitcoin-cli以及bitcoin-tx傳送的命令  
+InitLogging()：初始化日誌紀錄。  
+InitParameterInteraction()：初始化網路參數。  
+AppInitBasicSetup()：註冊相應的消息以及處理方式。  
+AppInitParameterInteraction()：設置區塊鏈運行設置區塊鏈運行參數，例如交易費等等。  
+AppInitSanityChecks()：Sanity Check是用来檢查比特幣運行時需要的所有庫是否都運行正常。  
+AppInitMain()：初始化主程序。  
+ShutDown()：關閉所有後台進程並清理程序。  
+  
 
 ----------------------------------------------------  
 [比特幣源代碼](https://www.jianshu.com/p/dbda5875bdca)  
+[比特幣源代碼分析](https://blog.csdn.net/pure_lady/article/details/77898424)  
