@@ -54,6 +54,9 @@ nMinerConfirmationWindow 每2016個區塊修改一次難度
 CreateGenesisBlock 創世區塊  
   
 值得一提的是私有網路的難度設置的很低, 方便比特幣開發團隊開發時做的調試  
+ParseParameters, HelpRequested我這邊跳過  
+對於比特幣網路的了解沒有太大的影響  
+  
 
 ----------------------------------------------------  
 [比特幣源代碼](https://www.jianshu.com/p/dbda5875bdca)  
