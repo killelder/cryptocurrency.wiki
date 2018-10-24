@@ -1,7 +1,7 @@
   
 IPFS包含了許多互聯網技術的綜合體, 包含了DHTs, Git, Bittorrent等等  
   
-#IPFS Objects(IPFS 對象)  
+# IPFS Objects(IPFS 對象)  
 IPFS本質上是一個用於檢索和共享IPFS對象的P2P系統, 一個IPFS對象是一個具有兩個字段的數據結構  
 **Data** : 小於256kB的非結構化數據塊(blob)  
 **Links** : 一個Link結構體的樹組, 指向其他IPFS對象  
