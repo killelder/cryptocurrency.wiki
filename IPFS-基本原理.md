@@ -8,7 +8,7 @@ IPLD : 定義數據, 命名, 對象, 文件
 [libp2p協議](https://github.com/killelder/cryptocurrency/wiki/libp2p%E5%8D%94%E8%AD%B0)  
 [IPLD(Inter Planetary Linked Data)協議](https://github.com/killelder/cryptocurrency/wiki/IPLD(Inter-Planetary-Linked-Data)%E5%8D%94%E8%AD%B0)  
   
-# IPFS Objects(IPFS 對象)  
+# IPFS IPLD Objects(IPFS 對象)  
 IPFS本質上是一個用於檢索和共享IPFS對象的P2P系統, 一個IPFS對象是一個具有兩個字段的數據結構  
 **Data** : 小於256kB的非結構化數據塊(blob)  
 **Links** : 一個Link結構體的樹組, 指向其他IPFS對象  
@@ -40,7 +40,7 @@ IPFS對象通常採用Base58編碼的散列引用,
 ```
 實際去IPFS操作可以看到所有的散列都是以"Qm"開頭的, 因為IPFS用的是一個multihash的格式  
 前兩個字節用來指定Hash function和Hash長度  
-Qm ==> 1220 其中12代表SHA256, 20代表32Byte長度  
+Qm ==> 0x1220 其中0x12代表SHA256, 0x20代表32Byte長度  
   
 數據和命名鏈結構成的IPFS對象的集合就是Merkle DAG結構  
   
@@ -93,6 +93,29 @@ IPFS可以表示Git所使用的數據結構, 以支持版本化的文件系統
 區塊鏈天然的擁有一個DAG結構, 後續塊是通過前旭塊的hash值與它們相連接  
 這與IPFS結構相似  
   
+# 當我們加了一個檔案到IPFS會發生甚麼事  
+首先我們會把data透過Hash變成CID  
+> data(any format) -> 10010....(Raw) -> fab13djal(Digest) -> QmcBaE7V(CID)  
+  
+透過CID我們可以找到檔案  
+但沒有這麼簡單......
+萬一我們將來想改變內容怎麼辦, 如果有人發明了更好的Hash function怎麼辦, 或是IP系統要升級怎麼辦  
+所以IPFS開發人員想到了這一點  
+  
+## Multihashing  
+這個hash的Qm就代表了本身用了甚麼hash function  
+(上面有解釋Qm)  
+然而為什麼Qm是1220  
+這是由base58 encode來的, base58拿掉了0,o,O,I,i,l,+,/這些會讓人混淆的字  
+  
+## Merkle DAG -> IPLD  
+然而實際上不是只有hash這麼簡單  
+實際上data進來以後會先Chuck成數個<=256KB的塊, 才進行Hash變成CID  
+然後把這些chuck組成分層結構  
+  
+## Linked Data  
+
+
 ## 疑惑的地方  
 突然看到網路上有人問說, 假設我現在有一個directory, 裡面有一個檔案  
 然後我改變裡面的檔案內容, 此時裡面檔案的hash值會變化  
