@@ -19,13 +19,10 @@ IPFS對象通常採用Base58編碼的散列引用,
     “Links”: 
     [{
         “Name”:“AnotherName”,
-        “Hash”:“QmVtYjNij3KeyGmcgg7yVXWskLaBtov3UYL9pgcGK3MCWu”,
-        “Size”: 18},
+    },
 
     {
         “Name”:“SomeName”,
-        “Hash”:“QmbUSy8HCn8J4TMDRRdxCbK2uCCtkQyZtY6XYv3y7kLgDC”,
-        “Size”: 58
     }],
     “Data”: “Hello World!”
 }
