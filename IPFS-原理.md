@@ -1,0 +1,23 @@
+  
+IPFS包含了許多互聯網技術的綜合體, 包含了DHTs, Git, Bittorrent等等  
+  
+#IPFS Objects(IPFS 對象)  
+IPFS本質上是一個用於檢索和共享IPFS對象的P2P系統, 一個IPFS對象是一個具有兩個字段的數據結構  
+**Data** : 小於256kB的非結構化數據塊(blob)  
+**Links** : 一個Link結構體的樹組, 指向其他IPFS對象  
+  
+Link結構有三個數據字段  
+**Name** : Link的名字
+**Hash** : Link的Hash
+**Size** : Link指向對象的大小  
+  
+IPFS對象通常採用Base58編碼的散列引用, 
+
+實際去IPFS操作可以看到所有的散列都是以"Qm"開頭的, 因為IPFS用的是一個multihash的格式  
+前兩個字節用來指定Hash function和Hash長度  
+Qm ==> 1220 其中12代表SHA256, 20代表32Byte長度  
+  
+數據和命名鏈結構成的IPFS對象的集合就是Merkle DAG結構  
+  
+--------------------------------------------------------------------------
+[IPFS內部原理入門](https://blog.csdn.net/yichigo/article/details/79655922)  
