@@ -52,21 +52,15 @@ data 不包含Links, 不包含name
 {“Links”: [{
 
     “Name”: “”,
-
     “Hash”: “QmYSK2JyM3RyDyB52caZCTKFR3HKniEcMnNJYdk8DQ6KKB”,
-
     “Size”: 262158},
 
     {“Name”: “”,
-
     “Hash”: “QmQeUqdjFmaxuJewStqCLUoKrR9khqb4Edw9TfRQQdfWz3”,
-
     “Size”: 262158},
 
     {“Name”: “”,
-
     “Hash”: “Qma98bk1hjiRZDTmYmfiUXDj8hXXt7uGA5roU5mfUb3sVG”,
-
     “Size”: 178947}],
 
     “Data”: “\u0008\u0002\u0018*\u0010 \u0010 \n”
@@ -79,18 +73,28 @@ data 不包含Links, 不包含name
 {“Links”: [{
 
     “Name”: “test”,
-
     “Hash”: “QmYSK2JyM3RyDyB52caZCTKFR3HKniEcMnNJYdk8DQ6KKB”,
-
     “Size”: 1752},
 
     {“Name”: “helloworld”,
-
     “Hash”: “QmQeUqdjFmaxuJewStqCLUoKrR9khqb4Edw9TfRQQdfWz3”,
-
     “Size”: 9285},
 }
 ```
+  
+## 版本化文件系統(Versioned File Systems)  
+IPFS可以表示Git所使用的數據結構, 以支持版本化的文件系統  
+對於IPFS修改檔案後, 會完全存成另外一個新的檔案, 舊的還會留著  
+而且如果有兩個完全相同的檔案, 也會自動去重複(不會重複儲存兩個一樣內容的檔案)  
+  
+## 區塊鏈(Blockchain)  
+區塊鏈天然的擁有一個DAG結構, 後續塊是通過前旭塊的hash值與它們相連接  
+這與IPFS結構相似  
+  
+# 不解的地方  
+突然看到網路上有人問說, 假設我現在有一個directory, 裡面有一個檔案  
+然後我改變裡面的檔案內容, 此時裡面檔案的hash值會變化  
+然而directory的值應該會跟著變化, 這樣整個directory的hash值應該也會跟著變化??  
   
 
 --------------------------------------------------------------------------
