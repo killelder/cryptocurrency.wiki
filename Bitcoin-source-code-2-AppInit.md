@@ -1,4 +1,3 @@
-從bitcoind.cpp裡面可以看到main函數  
 初始化過程解析  
 main -> SetupEnvironment(設置環境) -> noui_connect(連接bitcoind信號處理對象)  
 -> **AppInit(初始化)** -> ParseParameters(參數解析) -> 參數處理  
@@ -6,3 +5,55 @@ main -> SetupEnvironment(設置環境) -> noui_connect(連接bitcoind信號處�
 -> AppInitBasicSetup(初始化基本上下文環境) -> AppInitSanityChecks(應用程序完整性檢查)  
 -> AppInitMain(應用程序運行主函數) -> WaitForShutdown(循環等待關閉信息)  
 -> Shutdown(關閉)  
+  
+## 應用程序初始化AppInit  
+這裡才是代表整個比特幣運行的真正開始  
+一開始SetupServerArgs在"init.cpp"  
+調用了CreateBaseChainParams和CreateChainParams裡面設置了MakeUnique  
+針對主鏈, 測試鏈, 私有鏈的設置  
+CreateBaseChainParams  
+```Cpp
+    if (chain == CBaseChainParams::MAIN)
+        return MakeUnique<CBaseChainParams>("", 8332);
+    else if (chain == CBaseChainParams::TESTNET)
+        return MakeUnique<CBaseChainParams>("testnet3", 18332);
+    else if (chain == CBaseChainParams::REGTEST)
+        return MakeUnique<CBaseChainParams>("regtest", 18443);
+    else
+        throw std::runtime_error(strprintf("%s: Unknown chain %s.", __func__, chain));
+```
+MAIN(主鏈)設置了8332, TESTNET(測試鏈)設置了18332, REGTEST(私有鏈)設置了18443作為protocol  
+  
+CreateChainParams  
+```Cpp
+    if (chain == CBaseChainParams::MAIN)
+        return std::unique_ptr<CChainParams>(new CMainParams());
+    else if (chain == CBaseChainParams::TESTNET)
+        return std::unique_ptr<CChainParams>(new CTestNetParams());
+    else if (chain == CBaseChainParams::REGTEST)
+        return std::unique_ptr<CChainParams>(new CRegTestParams());
+    throw std::runtime_error(strprintf("%s: Unknown chain %s.", __func__, chain));
+```
+可以從CChainParams看出針對不同鏈上設置了更多detail的參數  
+裡面標註consensus的都是共識參數  
+```Cpp
+consensus.nSubsidyHalvingInterval = 210000;
+consensus.powLimit = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+consensus.BIP34Height = 227931;
+consensus.nPowTargetTimespan = 14 * 24 * 60* 60;
+consensus.nPowTargetSpacing = 10 * 60;
+consensus.nMinerConfirmationWindow = 2016;
+genesis = CreateGenesisBlock(1296688602, 414098458, 0x1d00ffff, 1, 50 * COIN);
+```
+這幾個在定義著我們所熟知的比特幣規則,  
+nSubsidyHalvingInterval 區塊獎勵減半間隔  
+powLimit 最小算力  
+nPowTargetTimespan 每14天改變一次挖礦難度  
+nPowTargetSpacing 每10分鐘出一個塊, 並修改一次算力
+nMinerConfirmationWindow 每2016個區塊修改一次難度  
+CreateGenesisBlock 創世區塊  
+  
+值得一提的是私有網路的難度設置的很低, 方便比特幣開發團隊開發時做的調試  
+
+----------------------------------------------------  
+[比特幣源代碼](https://www.jianshu.com/p/dbda5875bdca)  
