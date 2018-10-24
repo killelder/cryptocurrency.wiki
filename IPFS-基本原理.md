@@ -14,9 +14,9 @@ IPFS本質上是一個用於檢索和共享IPFS對象的P2P系統, 一個IPFS對
 **Links** : 一個Link結構體的樹組, 指向其他IPFS對象  
   
 Link結構有三個數據字段  
-**Name** : Link的名字
-**Hash** : Link的Hash
-**Size** : Link指向對象的大小  
+**Name** : Link的名字  
+**Hash** : Link的Hash  
+**Size** : Link指向對象的大小   
   
 IPFS對象通常採用Base58編碼的散列引用, 
 ```
