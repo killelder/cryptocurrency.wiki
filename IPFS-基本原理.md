@@ -1,5 +1,10 @@
   
 IPFS包含了許多互聯網技術的綜合體, 包含了DHTs, Git, Bittorrent等等  
+IPFS裡面包含了幾個項目: IPFS, Filecoin, libp2p, IPLD, Multiformats  
+IPFS : 應用數據  
+Filecoin : 價值數據, 激勵礦工儲存  
+libp2p : 傳遞數據, 網路交換協議  
+IPLD : 定義數據, 命名, 對象, 文件  
   
 # IPFS Objects(IPFS 對象)  
 IPFS本質上是一個用於檢索和共享IPFS對象的P2P系統, 一個IPFS對象是一個具有兩個字段的數據結構  
@@ -86,7 +91,7 @@ IPFS可以表示Git所使用的數據結構, 以支持版本化的文件系統
 區塊鏈天然的擁有一個DAG結構, 後續塊是通過前旭塊的hash值與它們相連接  
 這與IPFS結構相似  
   
-# 疑惑的地方  
+## 疑惑的地方  
 突然看到網路上有人問說, 假設我現在有一個directory, 裡面有一個檔案  
 然後我改變裡面的檔案內容, 此時裡面檔案的hash值會變化  
 然而directory的值應該會跟著變化, 這樣整個directory的hash值應該也會跟著變化??  
