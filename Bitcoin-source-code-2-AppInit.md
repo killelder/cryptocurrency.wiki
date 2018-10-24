@@ -57,20 +57,6 @@ CreateGenesisBlock 創世區塊
 ParseParameters, HelpRequested我這邊跳過  
 對於比特幣網路的了解沒有太大的影響  
   
-## InitParameterInteraction
-這是對輸入參數的處理  
-```Cpp
--bind，綁定監聽地址，方式1
--whitebind，綁定監聽地址，方式2
--connect，是否連接可信任節點
--proxy，代理模式，不需要監聽（listen）
--listen，是否監聽默認地址
--externalip，外部IP設置
--blocksonly，區塊模式(只有在調試模式下才會使用)
--whitelistforcerelay，白名單模式
-```
-  
--server參數表示是否接收RPC命令, 這裡bitcoind默許接收bitcoin-cli以及bitcoin-tx傳送的命令  
 InitLogging()：初始化日誌紀錄。  
 InitParameterInteraction()：初始化網路參數。  
 AppInitBasicSetup()：註冊相應的消息以及處理方式。  
@@ -79,7 +65,28 @@ AppInitSanityChecks()：Sanity Check是用来檢查比特幣運行時需要的�
 AppInitMain()：初始化主程序。  
 ShutDown()：關閉所有後台進程並清理程序。  
   
+## InitParameterInteraction  
+這是對輸入參數的處理  
+```Cpp
+-bind，綁定監聽地址，方式1
+-whitebind，綁定監聽地址，方式2
+上面兩個方式都是綁定本地網卡和端口
 
+-connect，是否連接可信任節點
+用來連接信任的節點, 不通過dns隨機發現網路中的節點, 默認是不監聽端口, 不接受其他節點的請求
+
+-proxy，代理模式，不需要監聽（listen）
+所有消息都由代理伺服器轉發, 保護原始IP隱私, 也是默認禁止監聽
+
+-listen，是否監聽默認地址
+-externalip，外部IP設置
+-blocksonly，區塊模式
+只接受礦工打包成功的區塊, 不接受未確認的交易
+
+-whitelistforcerelay，白名單模式
+表示強制轉發從白名單中繼過來的交易信息, 即使違背了本地的策略, 還是要接收
+```
+  
 ----------------------------------------------------  
 [比特幣源代碼](https://www.jianshu.com/p/dbda5875bdca)  
 [比特幣源代碼分析](https://blog.csdn.net/pure_lady/article/details/77898424)  
