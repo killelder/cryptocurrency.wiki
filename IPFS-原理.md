@@ -36,5 +36,39 @@ Qm ==> 1220 其中12代表SHA256, 20代表32Byte長度
   
 數據和命名鏈結構成的IPFS對象的集合就是Merkle DAG結構  
   
+## data  
+### 一個<=256kB的文件
+data代表該文件的內容(還需要在文件數據的開始和結尾處還要分別附加一小段header和footer數據), 
+data 不包含Links, 不包含name  
+```
+{“Links”: [],
+
+“Data”: “\u0008\u0002\u0012\rHelloWorld!\n\u0018\r”}
+```
+### >256kB的大文件
+是由一個鏈結列表來表示的  
+```
+{“Links”: [{
+
+“Name”: “”,
+
+“Hash”: “QmYSK2JyM3RyDyB52caZCTKFR3HKniEcMnNJYdk8DQ6KKB”,
+
+“Size”: 262158},
+
+{“Name”: “”,
+
+“Hash”: “QmQeUqdjFmaxuJewStqCLUoKrR9khqb4Edw9TfRQQdfWz3”,
+
+“Size”: 262158},
+
+{“Name”: “”,
+
+“Hash”: “Qma98bk1hjiRZDTmYmfiUXDj8hXXt7uGA5roU5mfUb3sVG”,
+
+“Size”: 178947}],
+
+“Data”: “\u0008\u0002\u0018*\u0010 \u0010 \n”}
+```
 --------------------------------------------------------------------------
 [IPFS內部原理入門](https://blog.csdn.net/yichigo/article/details/79655922)  
