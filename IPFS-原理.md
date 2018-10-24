@@ -12,7 +12,24 @@ Link結構有三個數據字段
 **Size** : Link指向對象的大小  
   
 IPFS對象通常採用Base58編碼的散列引用, 
+```
+> ipfs object get QmarHSr9aSNaPSR6G9KFPbuLV9aEqJfTk1y9B8pdwqK4Rq
 
+{
+    “Links”: 
+    [{
+        “Name”:“AnotherName”,
+        “Hash”:“QmVtYjNij3KeyGmcgg7yVXWskLaBtov3UYL9pgcGK3MCWu”,
+        “Size”: 18},
+
+    {
+        “Name”:“SomeName”,
+        “Hash”:“QmbUSy8HCn8J4TMDRRdxCbK2uCCtkQyZtY6XYv3y7kLgDC”,
+        “Size”: 58
+    }],
+    “Data”: “Hello World!”
+}
+```
 實際去IPFS操作可以看到所有的散列都是以"Qm"開頭的, 因為IPFS用的是一個multihash的格式  
 前兩個字節用來指定Hash function和Hash長度  
 Qm ==> 1220 其中12代表SHA256, 20代表32Byte長度  
