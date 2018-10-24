@@ -32,7 +32,7 @@ util.cpp主要實現了服務器/客戶端環境的設置, 包括參數處理, �
     }
 #endif
 ```
-這邊的目的是為了防止32位操作系統中虛擬地址空間過度使用  
+這邊的目的是為了防止32位操作系統中虛擬地址空間過度使用(不是很了解)  
   
 2. 本地化設置
 ```Cpp
@@ -44,7 +44,7 @@ util.cpp主要實現了服務器/客戶端環境的設置, 包括參數處理, �
     }
 #endif
 ```
-配置區域, 國家, 編碼, 日期格式, 區域有關的設置  
+配置區域, 國家, 編碼, 日期格式, 區域有關的設置, 當無效的時候使用C語言的環境做後備  
   
 3. 本地化文件路徑設置  
 ```Cpp
@@ -60,7 +60,16 @@ util.cpp主要實現了服務器/客戶端環境的設置, 包括參數處理, �
 noui_connect在noui.cpp中, 表示的是no ui的信息連接  
 處理的信息包括三類: 消息彈出框提示信息, 對用戶問題詢問的交互提示信息, 程序初始化過程的信息  
 noui_connect()3行代碼中, uiInterface調用了三個變量  
+```Cpp
+void noui_connect()
+{
+    // Connect bitcoind signal handlers
+    uiInterface.ThreadSafeMessageBox.connect(noui_ThreadSafeMessageBox);
+    uiInterface.ThreadSafeQuestion.connect(noui_ThreadSafeQuestion);
+    uiInterface.InitMessage.connect(noui_InitMessage);
+}
 ```
-ThreadSafeMessageBox、ThreadSafeQuestion以及InitMessage
-```
+  
+uiInterface是客戶端UI通訊信號接口, 定義在"ui_interface.cpp"  
+
   
