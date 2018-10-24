@@ -5,6 +5,7 @@ IPFS : 應用數據
 Filecoin : 價值數據, 激勵礦工儲存  
 libp2p : 傳遞數據, 網路交換協議  
 IPLD : 定義數據, 命名, 對象, 文件  
+[libp2p協議](https://github.com/killelder/cryptocurrency/wiki/libp2p%E5%8D%94%E8%AD%B0)  
 [IPLD(Inter Planetary Linked Data)協議](https://github.com/killelder/cryptocurrency/wiki/IPLD(Inter-Planetary-Linked-Data)%E5%8D%94%E8%AD%B0)  
   
 # IPFS Objects(IPFS 對象)  
