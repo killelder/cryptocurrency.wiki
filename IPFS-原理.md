@@ -19,10 +19,14 @@ IPFS對象通常採用Base58編碼的散列引用,
     “Links”: 
     [{
         “Name”:“AnotherName”,
+        “Hash”:“QmVtYjNij3KeyGmcgg7yVXWskLaBtov3UYL9pgcGK3MCWu”,
+        “Size”: 18},
     },
 
     {
         “Name”:“SomeName”,
+        “Hash”:“QmbUSy8HCn8J4TMDRRdxCbK2uCCtkQyZtY6XYv3y7kLgDC”,
+        “Size”: 58
     }],
     “Data”: “Hello World!”
 }
@@ -67,15 +71,9 @@ data 不包含Links, 不包含name
 ### Directory(目錄)  
 目錄由指向表示文件或其他目錄的IPFS對象的Link列表來表示, 鏈結的name是文件和目錄的名稱  
 ```
-{“Links”: [{
-
-    “Name”: “test”,
-    “Hash”: “QmYSK2JyM3RyDyB52caZCTKFR3HKniEcMnNJYdk8DQ6KKB”,
-    “Size”: 1752},
-
-    {“Name”: “helloworld”,
-    “Hash”: “QmQeUqdjFmaxuJewStqCLUoKrR9khqb4Edw9TfRQQdfWz3”,
-    “Size”: 9285},
+{“Links”: [
+    {“Name”: “test”},
+    {“Name”: “helloworld”},
 }
 ```
   
