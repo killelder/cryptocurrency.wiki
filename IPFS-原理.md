@@ -46,29 +46,30 @@ data 不包含Links, 不包含name
 “Data”: “\u0008\u0002\u0012\rHelloWorld!\n\u0018\r”}
 ```
 ### >256kB的大文件
-是由一個鏈結列表來表示的  
+是由一個鏈結列表來表示的, 其中裡面鏈結到的小文件塊Name都是空的  
 ```
 {“Links”: [{
 
-“Name”: “”,
+    “Name”: “”,
 
-“Hash”: “QmYSK2JyM3RyDyB52caZCTKFR3HKniEcMnNJYdk8DQ6KKB”,
+    “Hash”: “QmYSK2JyM3RyDyB52caZCTKFR3HKniEcMnNJYdk8DQ6KKB”,
 
-“Size”: 262158},
+    “Size”: 262158},
 
-{“Name”: “”,
+    {“Name”: “”,
 
-“Hash”: “QmQeUqdjFmaxuJewStqCLUoKrR9khqb4Edw9TfRQQdfWz3”,
+    “Hash”: “QmQeUqdjFmaxuJewStqCLUoKrR9khqb4Edw9TfRQQdfWz3”,
 
-“Size”: 262158},
+    “Size”: 262158},
 
-{“Name”: “”,
+    {“Name”: “”,
 
-“Hash”: “Qma98bk1hjiRZDTmYmfiUXDj8hXXt7uGA5roU5mfUb3sVG”,
+    “Hash”: “Qma98bk1hjiRZDTmYmfiUXDj8hXXt7uGA5roU5mfUb3sVG”,
 
-“Size”: 178947}],
+    “Size”: 178947}],
 
-“Data”: “\u0008\u0002\u0018*\u0010 \u0010 \n”}
+    “Data”: “\u0008\u0002\u0018*\u0010 \u0010 \n”
+}
 ```
 --------------------------------------------------------------------------
 [IPFS內部原理入門](https://blog.csdn.net/yichigo/article/details/79655922)  
