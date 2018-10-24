@@ -86,12 +86,28 @@ IPFS可以表示Git所使用的數據結構, 以支持版本化的文件系統
 區塊鏈天然的擁有一個DAG結構, 後續塊是通過前旭塊的hash值與它們相連接  
 這與IPFS結構相似  
   
-# 不解的地方  
+# 疑惑的地方  
 突然看到網路上有人問說, 假設我現在有一個directory, 裡面有一個檔案  
 然後我改變裡面的檔案內容, 此時裡面檔案的hash值會變化  
 然而directory的值應該會跟著變化, 這樣整個directory的hash值應該也會跟著變化??  
-否則下面只要有一個變化, 上面的hash不是會全部變化嗎??  
+下面只要有一個變化, 上面的hash不是會全部變化嗎??  
+從IPFS Tutorials上面看來,  
+也就是沒有修改檔案的概念, 只有上傳新檔案的概念  
+(只有ipfs add)  
+上傳後的檔案, 全部都丟在/ipfs的根目錄下  
+IPFS上面只能用Hash值去連接到檔案  
   
-
+而IPNS才有檔名這種概念  
+因為網站不能一更新別人就找不到, 所以利用自己的節點ID不變這個特性當成入口  
+每個人都有唯一的節點id, 通過重新指向這個節點id的Hash值  
+example:  
+QmAAAAA 是你的id, 原本的網站是 QmBBBBB  
+QmAAAAA -> QmBBBBB  
+然後你更新了網站, 網站變成 QmCCCCC  
+這時只要重新把QmAAAAA 定址到 QmCCCCC就可以  
+別人每次連線還是都連到你的QmAAAAA  
+但就可以指向不同的位置, 去連結到更新後的網站  
+  
 --------------------------------------------------------------------------
 [IPFS內部原理入門](https://blog.csdn.net/yichigo/article/details/79655922)  
+[IPFS Tutorials](https://flyingzumwalt.github.io/ipfs-tutorials/curriculum/files-on-ipfs/modules/update-files/)  
