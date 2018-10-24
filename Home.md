@@ -24,6 +24,7 @@ Welcome to the cryptocurrency wiki!
   
 # IPFS/Filecoin  
 [Filecoin礦機騙局](http://www.huoxing24.com/newsdetail/20181016195229306201)  
+IPLD  
   
 ------------------------------------------------------------  
 
