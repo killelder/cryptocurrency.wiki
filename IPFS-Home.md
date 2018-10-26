@@ -42,6 +42,10 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 可以使用  
 > ipfs swarm peers  
   
+來確認連上線的節點  
+節點會呈現 <transport address>/ipfs/<hash-of-public-key> 的形式  
+這時候照理來說我們就能存取該節點上面的資料了  
+  
 ## 新增檔案  
 先隨便創造一個檔案  
 > echo "first file in ipfs" > test  
@@ -54,12 +58,7 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 嘗試cat看看  
 > ipfs cat QmZsvMqfF5Wg8STfyTKgjdNEHR5tdJg9HRzyg4QZ5bJtRe  
 > first file in ipfs  
-  
 
-  
-來確認連上線的節點  
-節點會呈現 <transport address>/ipfs/<hash-of-public-key> 的形式  
-這時候照理來說我們就能存取該節點上面的資料了(但目前我用公司的電腦還無法找到任何的peers)  
 所以可能還需要等網管幫我開通才能繼續下面的測試  
   
 如果要關掉ipfs連線就下  
