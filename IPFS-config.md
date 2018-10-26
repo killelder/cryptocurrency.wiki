@@ -46,7 +46,7 @@
   2. 配合倉庫甚麼時候要做Garbage Collection用的, 但預設不會做gc  
 
 輸入  
-> ipfs repo state  
+> ipfs repo stat  
   
 可以發現倉庫已經存了一些東西了  
 而且數字隨時在變  
