@@ -30,6 +30,18 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 但整個ipfs config決定拉到另外一篇去講  [ipfs config](https://github.com/killelder/cryptocurrency/wiki/IPFS-config)  
   
 # 開始使用ipfs  
+  
+## 連上ipfs網路  
+> ipfs daemon &  
+> Initializing daemon...
+> API server listening on /ip4/127.0.0.1/tcp/5001  
+> Gateway server listening on /ip4/127.0.0.1/tcp/8080  
+  
+(加上&是為了可以在background執行)  
+應該會顯示API, Gateway server, 此時ipfs應該已經連上線  
+可以使用  
+> ipfs swarm peers  
+  
 ## 新增檔案  
 先隨便創造一個檔案  
 > echo "first file in ipfs" > test  
@@ -43,16 +55,7 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 > ipfs cat QmZsvMqfF5Wg8STfyTKgjdNEHR5tdJg9HRzyg4QZ5bJtRe  
 > first file in ipfs  
   
-## 連上ipfs網路  
-> ipfs daemon &  
-> Initializing daemon...
-> API server listening on /ip4/127.0.0.1/tcp/5001  
-> Gateway server listening on /ip4/127.0.0.1/tcp/8080  
-  
-(加上&是為了可以在background執行)  
-應該會顯示API, Gateway server, 此時ipfs應該已經連上線  
-可以使用  
-> ipfs swarm peers  
+
   
 來確認連上線的節點  
 節點會呈現 <transport address>/ipfs/<hash-of-public-key> 的形式  
