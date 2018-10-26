@@ -58,10 +58,25 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 嘗試cat看看  
 > ipfs cat QmZsvMqfF5Wg8STfyTKgjdNEHR5tdJg9HRzyg4QZ5bJtRe  
 > first file in ipfs  
-
-所以可能還需要等網管幫我開通才能繼續下面的測試  
   
-如果要關掉ipfs連線就下  
+### 避免被垃圾回收  
+ipfs會自動做垃圾回收, 為了避免我們剛剛上傳的檔案被回收, 可以把它pin起來  
+> ipfs pin add xxxxxxx  
+  
+## 發佈到IPNS  
+因為只要改檔案, hash就會發生變化, 我們可以將網頁發佈到IPNS  
+在IPNS中, 允許我們的節點的域名空間引用一個IPFS hash  
+也就是我們可以通過節點ID對項目根目錄的IPFS hash進行綁定  
+當更新以後, 只要重新發布到IPNS即可  
+> ipfs name publish obj_hash  
+  
+這會花上大約30s的時間, 因為必須要把這個資訊發送給各個DHT  
+結束會顯示  
+> Published to Qmxxxxxx: /ipfs/QmdRKBFyhEg99i1SAMqiHaKKYt7ybudqwmFPL2kqXsHaLM  
+  
+其中第一個hash就是你的id, 表示ipfs上的檔案將以你的id作為入口    
+  
+## 要關掉ipfs連線  
 > ipfs shutdown  
   
 就可以了  
