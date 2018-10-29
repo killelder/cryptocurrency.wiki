@@ -9,6 +9,9 @@ IPLD : 定義數據, 命名, 對象, 文件
 [libp2p協議](https://github.com/killelder/cryptocurrency/wiki/libp2p%E5%8D%94%E8%AD%B0)  
 [IPLD(Inter Planetary Linked Data)協議](https://github.com/killelder/cryptocurrency/wiki/IPLD(Inter-Planetary-Linked-Data)%E5%8D%94%E8%AD%B0)  
   
+# Hash ID  
+HostID = hash（public_key || Location）  
+    
 # Bootstrap  
 因為IPFS是基於DHT技術, 所以網路裏面沒有tracker, 一個新加入的節點要如何加入網路呢?  
 新加入的節點會透過一個已經在網路上的節點地址, 這樣就可以加入網路了  
