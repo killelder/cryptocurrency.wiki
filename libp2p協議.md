@@ -1,5 +1,7 @@
 libp2p主要負責數據的傳遞, 路由, 網路, 交換等功能  
   
+要了解libp2p之前, 可以先看看這篇[了解NAT, IPv4, p2p](https://github.com/killelder/cryptocurrency/wiki/P2P%E6%8A%80%E8%A1%93%E8%A9%B3%E8%A7%A3-:-NAT%E8%AF%A6%E8%A7%A3%E2%80%94%E2%80%94%E8%AF%A6%E7%BB%86%E5%8E%9F%E7%90%86%E3%80%81P2P%E7%AE%80%E4%BB%8B)  
+  
 libp2p匯集了各種傳輸和點p2p協議, 使開發人員可以輕鬆購建大型, 強大的p2p網路  
   
 libp2p2包含 : 
