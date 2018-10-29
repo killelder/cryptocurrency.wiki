@@ -121,20 +121,55 @@ IPFS可以表示Git所使用的數據結構, 以支持版本化的文件系統
 Merkle DAG <-> IPLD <-> data structure  
 IPFS裡面很多其實都是在講同樣東西的, 但是總是被不同名詞給搞混  
 例如這裡要說的Merkle DAG, 其實就是在講IPFS 的data structure  
-```
-obj = {
-    "data" : ""
-    "link" : {
-        "name" : ""
-        "hash" : ""
-    }
-}
-```  
+
 利用這樣的結構有幾個好用的屬性 :  
 1. 內容尋址 : 所有的內容和鏈結都由hash當作標示  
 2. 防竄改 : 如果數據被竄改, hash會馬上發現  
 3. 重複數據刪除 : 一樣的hash不會多存  
 [ipfs obj圖示化](https://ipfs.io/ipfs/QmNZiPk974vDsPmQii3YbrMKfi12KTSNM7XMiYyiea4VYZ/example#/ipfs/QmP8WUPq2braGQ8iZjJ6w9di6mzgoTWyRLayrMRjjDoyGr/graphmd/README.md)  
+  
+當我們下object get的時候  
+> ipfs object get /ipfs/QmdcYvbv8FSBfbq1VVSfbjLokVaBYRLKHShpnXu3crd3Gm  
+```
+{  
+  "Links":[  
+    {  
+      "Name":"bar",
+      "Hash":"QmeBpzHngbHes9hoPjfDCmpNHGztkmZFRX4Yp9ftKcXZDN",
+      "Size":61
+    },
+    {  
+      "Name":"baz",
+      "Hash":"QmWLdkp93sNxGRjnFHPaYg8tCQ35NBY3XPn6KiETd3Z4WR",
+      "Size":12
+    }
+  ],
+  "Data":"\u0008\u0001"
+}
+```
+若當我們下dag get的時候  
+> ipfs dag get QmdcYvbv8FSBfbq1VVSfbjLokVaBYRLKHShpnXu3crd3Gm
+```
+{  
+  "data":"CAE=",
+  "links":[  
+    {  
+      "Cid":{  
+        "/":"QmeBpzHngbHes9hoPjfDCmpNHGztkmZFRX4Yp9ftKcXZDN"
+      },
+      "Name":"bar",
+      "Size":61
+    },
+    {  
+      "Cid":{  
+        "/":"QmWLdkp93sNxGRjnFHPaYg8tCQ35NBY3XPn6KiETd3Z4WR"
+      },
+      "Name":"baz",
+      "Size":12
+    }
+  ]
+}
+```
   
 ## 疑惑的地方  
 突然看到網路上有人問說, 假設我現在有一個directory, 裡面有一個檔案  
