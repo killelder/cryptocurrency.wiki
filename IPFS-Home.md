@@ -95,6 +95,9 @@ push完以後, 我們可以查查看哪些peers有這個檔案的內容
 > ipfs shutdown  
   
 就可以了  
+實際測試了以後, 覺得有點空虛  
+而且ipfs速度很慢, 目前覺得他們把餅畫得太大  
+但實際上做起來沒有那麼簡單  
   
 還有一些東西想了解pubsub(訂閱者模式, 只會把東西publish給訂閱者)  
 [pubsub教學](https://ipfs.io/blog/25-pubsub/)  
