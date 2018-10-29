@@ -37,6 +37,7 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 > API server listening on /ip4/127.0.0.1/tcp/5001  
 > Gateway server listening on /ip4/127.0.0.1/tcp/8080  
   
+此時打開[http://localhost:5001/webui](http://localhost:5001/webui) 會看到UI介面。  
 (加上&是為了可以在background執行)  
 應該會顯示API, Gateway server, 此時ipfs應該已經連上線  
 可以使用來確認  
