@@ -37,7 +37,7 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
   
 (加上&是為了可以在background執行)  
 應該會顯示API, Gateway server, 此時ipfs應該已經連上線  
-可以使用  
+可以使用來確認  
 > ipfs swarm peers  
   
 來確認連上線的節點  
