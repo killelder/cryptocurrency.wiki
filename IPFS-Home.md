@@ -64,6 +64,9 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 ipfs會自動做垃圾回收, 為了避免我們剛剛上傳的檔案被回收, 可以把它pin起來  
 > ipfs pin add xxxxxxx  
   
+## 幾個常用指令  
+> ipfs get 路徑 下載路徑的檔案  
+> 
 ## DHT CMD  
 告訴DHT我們有甚麼  
 > ipfs dht provide Qmxxxxxx  
