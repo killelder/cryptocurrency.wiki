@@ -27,10 +27,11 @@ Welcome to the cryptocurrency wiki!
 [IPFS Home](https://github.com/killelder/cryptocurrency/wiki/IPFS-Home)  
 [IPFS 原理](https://github.com/killelder/cryptocurrency/wiki/IPFS-%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86)  
   
+# 其他知識  
+[虛擬貨幣一直用到的SHA256到底是甚麼](https://github.com/killelder/cryptocurrency/wiki/SHA256)  
+[可擴展性(Scalability)問題](https://blockgeeks.com/guides/blockchain-scalability/)  
 ------------------------------------------------------------  
 
 
 [bitcoin源代碼分析1](https://github.com/killelder/cryptocurrency/wiki/Bitcoin-source-code-1----%E7%94%9F%E6%88%90%E5%9C%B0%E5%9D%80,-%E5%89%B5%E5%BB%BA%E4%BA%A4%E6%98%93)  
   
-[虛擬貨幣一直用到的SHA256到底是甚麼](https://github.com/killelder/cryptocurrency/wiki/SHA256)  
-[可擴展性(Scalability)問題](https://blockgeeks.com/guides/blockchain-scalability/)  
