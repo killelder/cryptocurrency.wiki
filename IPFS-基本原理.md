@@ -9,6 +9,11 @@ IPLD : 定義數據, 命名, 對象, 文件
 [libp2p協議](https://github.com/killelder/cryptocurrency/wiki/libp2p%E5%8D%94%E8%AD%B0)  
 [IPLD(Inter Planetary Linked Data)協議](https://github.com/killelder/cryptocurrency/wiki/IPLD(Inter-Planetary-Linked-Data)%E5%8D%94%E8%AD%B0)  
   
+# Bootstrap  
+因為IPFS是基於DHT技術, 所以網路裏面沒有tracker, 一個新加入的節點要如何加入網路呢?  
+新加入的節點會透過一個已經在網路上的節點地址, 這樣就可以加入網路了  
+所以ipfs 提供了bootstrap來完成這個工作  
+  
 # IPFS IPLD Objects(IPFS 對象)  
 IPFS本質上是一個用於檢索和共享IPFS對象的P2P系統, 一個IPFS對象是一個具有兩個字段的數據結構  
 **Data** : 小於256kB的非結構化數據塊(blob)  
