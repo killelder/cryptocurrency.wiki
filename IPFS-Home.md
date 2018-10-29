@@ -1,10 +1,7 @@
+這篇底下會講解IPFS的相關操作  
+想知道原理的參考下面這個連結  
 **[IPFS原理](https://github.com/killelder/cryptocurrency/wiki/IPFS-%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86)**  
   
-[根據這篇作者的 IPFS](https://github.com/miaoski/ipfs-tutorial)  
-[IPFS命令解說](http://cw.hubwiz.com/card/c/ipfs/1/17/1/)  
-[IPFS 教學](https://docs.ipfs.io/introduction/usage/)  
-[IPFS 教學2](https://flyingzumwalt.gitbooks.io/decentralized-web-primer/content/files-on-ipfs/)  
-根據自己邊學邊做來做延伸  
   
 ## 下載安裝  
 IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)  
@@ -86,3 +83,9 @@ ipfs會自動做垃圾回收, 為了避免我們剛剛上傳的檔案被回收, 
 看起來IPFS應該跟大部分區塊鏈一樣, 要使用go語言來實現  
 所以這邊可能要花點工夫在go語言上面  
   
+--------------------------------------------------------------------------------
+[根據這篇作者的 IPFS](https://github.com/miaoski/ipfs-tutorial)  
+[IPFS命令解說](http://cw.hubwiz.com/card/c/ipfs/1/17/1/)  
+[IPFS 教學](https://docs.ipfs.io/introduction/usage/)  
+[IPFS 教學2](https://flyingzumwalt.gitbooks.io/decentralized-web-primer/content/files-on-ipfs/)  
+根據自己邊學邊做來做延伸  
