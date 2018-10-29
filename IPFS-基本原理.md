@@ -213,3 +213,4 @@ QmAAAAA -> QmBBBBB
 [IPFS-IPNS入門筆記](https://medium.com/@wowthebob/%E5%8D%80%E5%A1%8A%E9%8F%88%E9%96%8B%E7%99%BC-%E9%80%99%E8%A3%A1%E6%9C%89%E4%BB%BDipfs-ipns%E5%85%A5%E9%96%80%E7%AD%86%E8%A8%98-%E8%AB%8B%E6%9F%A5%E6%94%B6-4b7b62650577)  
 [What’s really happening when you add a file to IPFS?](https://medium.com/textileio/whats-really-happening-when-you-add-a-file-to-ipfs-ae3b8b5e4b0f)  
 [understanding the ipfs white paper-2](https://decentralized.blog/understanding-the-ipfs-white-paper-part-2.html)  
+[BitSwap](https://juniway.github.io/2018/07/03/ipfs-ipfs-bitswap/)  
