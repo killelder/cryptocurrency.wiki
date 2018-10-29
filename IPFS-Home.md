@@ -63,6 +63,17 @@ IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)
 ipfs會自動做垃圾回收, 為了避免我們剛剛上傳的檔案被回收, 可以把它pin起來  
 > ipfs pin add xxxxxxx  
   
+## DHT CMD  
+告訴DHT我們有甚麼  
+> ipfs dht provide Qmxxxxxx  
+  
+這點我還搞不太懂的是他不會自己幫我們上傳DHT嗎??每次都還要自己push的樣子  
+push完以後, 我們可以查查看哪些peers有這個檔案的內容  
+> ipfs dht findprovs Qmxxxxxx  
+  
+查這個節點的ip  
+> ipfs dht findpeer Qmxxxxxx  
+  
 ## 發佈到IPNS  
 因為只要改檔案, hash就會發生變化, 我們可以將網頁發佈到IPNS  
 在IPNS中, 允許我們的節點的域名空間引用一個IPFS hash  
