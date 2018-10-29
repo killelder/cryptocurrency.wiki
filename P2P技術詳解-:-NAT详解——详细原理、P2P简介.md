@@ -75,8 +75,11 @@ NAT網關是這一解決方案的餐與者
 ### 特定協議的字穿越技術  
 最可靠也最複雜的就是自己解決自己的問題  
   
-以上沒有詳述, 可以參考[P2P技術詳解: NAT詳解](http://www.52im.net/thread-50-1-1.html)  
+下一篇整理[NAT穿越](https://github.com/killelder/cryptocurrency/wiki/P2P%E6%8A%80%E8%A1%93%E8%A9%B3%E8%A7%A3-:-P2P%E4%B8%AD%E7%9A%84NAT%E7%A9%BF%E8%B6%8A(%E6%89%93%E6%B4%9E)%E6%96%B9%E6%A1%88%E8%AF%A6%E8%A7%A3)  
   
 # 後IPv4時代的NAT  
 NAT已經出色的完成了自己的歷史使命, IPv4比預期走得更遠  
 但是IPv6無法平滑的取代IPv4, 導致IP升級步伐緩慢  
+  
+---------------------------------------------------------  
+以上沒有詳述, 可以參考[P2P技術詳解: NAT詳解](http://www.52im.net/thread-50-1-1.html)  
