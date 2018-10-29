@@ -118,9 +118,23 @@ IPFS可以表示Git所使用的數據結構, 以支持版本化的文件系統
 這是由base58 encode來的, base58拿掉了0,o,O,I,i,l,+,/這些會讓人混淆的字  
   
 ## Merkle DAG -> IPLD  
-然而實際上不是只有hash這麼簡單  
-實際上data進來以後會先Chuck成數個<=256KB的塊, 才進行Hash變成CID  
-然後把這些chuck組成分層結構  
+Merkle DAG <-> IPLD <-> data structure  
+IPFS裡面很多其實都是在講同樣東西的, 但是總是被不同名詞給搞混  
+例如這裡要說的Merkle DAG, 其實就是在講IPFS 的data structure  
+```
+obj = {
+    "data" : ""
+    "link" : {
+        "name" : ""
+        "hash" : ""
+    }
+}
+```  
+利用這樣的結構有幾個好用的屬性 :  
+1. 內容尋址 : 所有的內容和鏈結都由hash當作標示  
+2. 防竄改 : 如果數據被竄改, hash會馬上發現  
+3. 重複數據刪除 : 一樣的hash不會多存  
+[ipfs obj圖示化](https://ipfs.io/ipfs/QmNZiPk974vDsPmQii3YbrMKfi12KTSNM7XMiYyiea4VYZ/example#/ipfs/QmP8WUPq2braGQ8iZjJ6w9di6mzgoTWyRLayrMRjjDoyGr/graphmd/README.md)  
   
 ## 疑惑的地方  
 突然看到網路上有人問說, 假設我現在有一個directory, 裡面有一個檔案  
@@ -152,3 +166,4 @@ QmAAAAA -> QmBBBBB
 [IPFS Tutorials](https://flyingzumwalt.github.io/ipfs-tutorials/curriculum/files-on-ipfs/modules/update-files/)  
 [IPFS-IPNS入門筆記](https://medium.com/@wowthebob/%E5%8D%80%E5%A1%8A%E9%8F%88%E9%96%8B%E7%99%BC-%E9%80%99%E8%A3%A1%E6%9C%89%E4%BB%BDipfs-ipns%E5%85%A5%E9%96%80%E7%AD%86%E8%A8%98-%E8%AB%8B%E6%9F%A5%E6%94%B6-4b7b62650577)  
 [What’s really happening when you add a file to IPFS?](https://medium.com/textileio/whats-really-happening-when-you-add-a-file-to-ipfs-ae3b8b5e4b0f)  
+[understanding the ipfs white paper-2](https://decentralized.blog/understanding-the-ipfs-white-paper-part-2.html)  
