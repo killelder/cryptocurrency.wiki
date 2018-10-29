@@ -3,6 +3,8 @@
 想知道原理的參考下面這個連結  
 **[IPFS原理](https://github.com/killelder/cryptocurrency/wiki/IPFS-%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86)**  
   
+# IPFS 缺點  
+slow download [這篇提到ipfs的速度](https://github.com/ipfs/go-ipfs/issues/2111)  
   
 ## 下載安裝  
 IPFS下載設定都相當簡單, [IPFS官網](https://ipfs.io/)  
