@@ -80,6 +80,7 @@ ipfs會自動做垃圾回收, 為了避免我們剛剛上傳的檔案被回收, 
 就可以了  
   
 還有一些東西想了解pubsub(訂閱者模式, 只會把東西publish給訂閱者)  
+[pubsub教學](https://ipfs.io/blog/25-pubsub/)  
    
 # IPFS 源代碼下載  
 [go-ipfs](https://github.com/ipfs/go-ipfs)  
