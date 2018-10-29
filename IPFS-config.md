@@ -119,3 +119,9 @@ Version:    fs-repo@7
     "Strategy": "all"
   },
 ```
+## 跨域資源共享CORS配置  
+其實還不是很懂這兩句是幹嘛的, 不過先照著設定  
+> ipfs config --json API.HTTPHeaders.Access-Control-Allow-Methods '["PUT", "GET", "POST", "OPTIONS"]'  
+> ipfs config --json API.HTTPHeaders.Access-Control-Allow-Origin '["*"]'  
+  
+[IPFS設定教學](https://www.jianshu.com/p/c6ab6f57fab9)  
