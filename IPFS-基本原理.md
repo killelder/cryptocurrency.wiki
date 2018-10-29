@@ -11,7 +11,7 @@ IPLD : 定義數據, 命名, 對象, 文件
 # IPFS IPLD Objects(IPFS 對象)  
 IPFS本質上是一個用於檢索和共享IPFS對象的P2P系統, 一個IPFS對象是一個具有兩個字段的數據結構  
 **Data** : 小於256kB的非結構化數據塊(blob)  
-**Links** : 一個Link結構體的樹組, 指向其他IPFS對象  
+**Links** : 一個Link結構體的數組, 指向其他IPFS對象  
   
 Link結構有三個數據字段  
 **Name** : Link的名字  
