@@ -22,3 +22,19 @@ AES 的加密與解密，都需要進行金鑰展開的 KeyExpansion() 動作
     2. ShiftRows()
     3. AddRoundKey()
 ```
+  
+## 解密
+```
+(1). 對最後一個區塊，進行下列動作
+    1. AddRoundKey()
+    2. ShiftRows()
+    3. SubBytes()
+(2). 從倒數第二個區塊開始，對每個區塊都執行下列動作
+    4. AddRoundKey()
+    3. MixColumns()
+    2. ShiftRows()
+    1. SubBytes()
+(3). 對第一個區塊，執行下列動作
+    1. AddRoundKey()
+```
+  
